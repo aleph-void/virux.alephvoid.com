@@ -1,0 +1,16 @@
+{
+  "product": "Virux-AUv3",
+  "fromVersion": "0.1.134",
+  "toVersion": "0.1.135",
+  "generated": "2026-11-23",
+  "releases": [
+    {
+      "version": "0.1.135",
+      "date": "2026-11-22",
+      "changes": [
+        "Standalone OSC: pitch bend can now be sent over OSC with /midi/bend followed by the channel (1-16) and a value, or as /midi/<channel>/bend with the channel in the address. A whole number is the wheel position from 0 to 16383, with 8192 at the centre. A decimal from -1 to 1 is measured from the centre, so 0.0 is no bend and -1.0 is the wheel fully down. Values outside the range are limited to the ends. The bend affects every note the part is holding, and how far it moves the pitch follows the patch's own bend range. Each bend is sent to the synth as soon as it arrives, like a note, so a controller that sweeps the wheel should limit how fast it sends. The wheel stays where it was left, even across patch changes, so send the centre value when a gesture is over. The address is listed in the OSC settings on macOS and Windows and works in the macOS, Windows and Linux standalone apps.",
+        "Testing: new coverage for OSC pitch bend, including whole-number and decimal values, the centre and both ends, values outside the range, the channel in the address, a missing value and an invalid channel."
+      ]
+    }
+  ]
+}
