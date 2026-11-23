@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg" />
+<link rel="icon" type="image/png" href="/assets/img/app-icon.png" sizes="256x256" />
+<title>Virux-AUv3 Release Notes (0.1.133 - 0.1.134)</title>
+<style>
+  :root {
+    --color-bg: #0a0a0f;
+    --color-bg-card: #16161f;
+    --color-border: #1e1e2e;
+    --color-text: #e4e4e7;
+    --color-text-secondary: #a1a1aa;
+    --color-accent-light: #8b5cf6;
+  }
+  body {
+    margin: 0;
+    padding: 2.5rem 1.5rem;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+    line-height: 1.6;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .back-link:hover {
+    color: var(--color-accent-light);
+  }
+  h1 {
+    font-size: 1.75rem;
+    margin-bottom: 0.25rem;
+  }
+  .subtitle {
+    color: var(--color-text-secondary);
+    margin-bottom: 2.5rem;
+  }
+  .release {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .release h2 {
+    font-size: 1.125rem;
+    margin: 0 0 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--color-accent-light);
+  }
+  .release .date {
+    color: var(--color-text-secondary);
+    font-weight: 400;
+    font-size: 0.85rem;
+  }
+  .release ul {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+  .release li {
+    margin-bottom: 0.4rem;
+  }
+  .release li:last-child {
+    margin-bottom: 0;
+  }
+  .index-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .index-list li {
+    margin-bottom: 0.75rem;
+  }
+  .index-list a {
+    display: block;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    color: var(--color-text);
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .index-list a:hover {
+    border-color: var(--color-accent-light);
+  }
+  .index-list .range {
+    color: var(--color-accent-light);
+  }
+  .index-list .meta {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--color-text-secondary);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+<main>
+  <a class="back-link" href="./">&larr; All release notes</a>
+  <h1>Virux-AUv3 Release Notes</h1>
+  <p class="subtitle">Versions 0.1.133 &ndash; 0.1.134</p>
+      <section class="release">
+        <h2>v0.1.134 <span class="date">2026-11-22</span></h2>
+        <ul>
+        <li>AUv3: edits in the editor now change the part you are looking at. Previously every edit to the focused part went through part 1's parameter, so turning a knob with part 3 selected changed part 1 on the synth. In Single mode, edits now go straight to the synth's edit buffer instead of to part 1.</li>
+        <li>AUv3: your project's sound is no longer sent to the synth again every time the host restarts its audio engine. A buffer size change, a bounce or an engine restart used to resend all sixteen parts and undo anything you had changed on the synth. The project is now sent only in these cases: after a project or preset is loaded, after the synth was reconnected or power-cycled, after a wake from sleep, or when you switch to another synth. While it goes out, notes are held back briefly, as in the VST3. Opening the plugin window on a loaded project no longer resends every part either. A project your host restores without ever opening the editor is now sent to the synth as well.</li>
+        <li>AUv3: restoring a saved setting on a running instance now changes only the parameters that actually differ. Previously it queued about nine thousand parameter writes, mostly default values. These overwrote the loaded patches and your output routing over about half a minute.</li>
+        <li>AUv3: stability. Audio processing no longer depends on the plugin object, so removing the plugin or closing a project while audio runs can no longer crash the host there. Saving and restoring the editor state now happens safely on the main thread, with a time limit so a busy host cannot lock up. The plugin now declares stereo outputs only and refuses mono or interleaved bus formats. Previously such a format was accepted and the instrument stayed silent with no error.</li>
+        <li>macOS: closing the plugin window right after loading a patch from a bank no longer crashes the host, and that patch is still sent to the synth. When two patches are loaded in quick succession, the second one is no longer sent before the synth is ready for it. This applies to the AUv3 and the macOS VST3.</li>
+        <li>macOS VST3: removing the plugin while a patch sync is running no longer crashes the host. Loading a project while the background sync agent is reading the synth no longer freezes the host window for several seconds. The plugin now connects as soon as the agent has let go of the synth.</li>
+        <li>macOS: the background sync agent no longer starts a full patch read every time it is restarted while the synth stays plugged in. Updates and opening an editor are typical restarts. Previously each restart counted as a new connection, so the synth went through a visible sync nobody asked for, and the agent could keep relaunching itself. A re-plug, power cycle or reboot still counts as a new connection. A synth that had stopped responding stays left alone across a restart.</li>
+        <li>Sync agent: when the agent is stopped, it now finishes cleanly. This happens at logout or when a new Virux version replaces it. A patch read in progress ends through the normal exit, which hands the synth back to local control. Previously the agent was killed mid-read and the synth could be left in remote mode, which disturbed the next connection. This applies to macOS and Linux.</li>
+        <li>VST3: knob edits and the Single/Multi switch no longer freeze the host window while Virux reconnects or reconfigures the synth. Edits made in that time are queued and sent in order as soon as the synth is free, normally within a tenth of a second. Repeated moves of the same knob send only the latest value.</li>
+        <li>Windows and Linux: clicking on the Config page during a patch sync no longer freezes the whole DAW. The synth's model and firmware version are now read in the background and appear on the page when ready. On every platform, a result read from a synth you have since switched away from is no longer shown for the new one.</li>
+        <li>VST3: after you load a patch from the editor, a program change from your project is sent again even if it repeats the previous one. Previously the clip's program change was ignored and the part kept the wrong sound. A patch you select on the synth's panel is taken into account the same way. With Hardware Link on and the editor closed, loading a preset or undoing no longer stops panel changes from being recorded into the project.</li>
+        <li>Editor: a Compare in progress is now saved with the project. Closing the editor or reopening the project while comparing no longer loses your edited sound, and Compare brings it back.</li>
+        <li>Editor: importing an original Virus Control project now gives every part its own sound in the editor. Previously the focused part's knobs showed the last part's patch. That mix could then be saved as a patch and sent back to the synth on the next project load.</li>
+        <li>Editor: clicking a control no longer makes the editor take the keyboard. Space, Enter, Escape and the arrow keys now go to your host after a click, so Space starts the transport again. Previously Space could toggle the mute you had just clicked or open a knob's menu. The patch list still takes the arrow keys, and the context-menu key still works. Pressing Tab gives full keyboard control as before.</li>
+        <li>Editor: the mouse wheel and trackpad now step controls by whole notches. A short swipe on a precision touchpad or a Mac trackpad used to run a knob to its limit and fling the browser. On macOS the trackpad's momentum after you lift your fingers is ignored.</li>
+        <li>Editor: smaller fixes. Undo after a click in the browser now reads Load followed by the patch name. Clicking the Interactive help chip closes help, and the last part buttons and the Help button work again in help mode. Every part of the Config page's Preset folder button now responds to clicks. Dragging a patch in the default interface shows the Copy/Move label again. Long notices at the bottom of the window wrap instead of running off the edge. Restoring a full RAM bank scans your preset library once at the end instead of after every patch, so the window no longer stalls or loses its scroll position. The patch assistant can no longer hang on an unusual reply.</li>
+        <li>Editor: the interface language is now picked more accurately from your system settings. Brazilian Portuguese, Canadian French, Norwegian Bokmål and Nynorsk, and Traditional Chinese for Taiwan, Hong Kong and Macau are now recognised.</li>
+        <li>Editor: lower CPU use while the editor is open. On Windows and Linux, level meter updates now redraw only the meters instead of the whole window. On macOS this also applies to the classic interface at fractional zoom levels. Text is measured less often on macOS and Linux, and keyboard navigation does less work.</li>
+        <li>Windows: editor fixes. Shift+F10 now opens a control's menu. Clicking a host control while renaming now leaves the keyboard with that control. The Import dialog now accepts a whole folder's worth of bank files, and beeps if a selection still fails. The editor no longer stays blank after a graphics driver reset. Closing a project or quitting the host while a menu or file dialog of the editor is open no longer crashes the host.</li>
+        <li>Linux: editor fixes. A window error can no longer close the DAW, for example when the editor is closed during a rename. Hover read-outs keep working after a click that opened a menu. Typing accented letters in rename and search fields now works, and Backspace removes a whole character. Pressing Cancel in a file chooser no longer opens a second one. Long menus such as modulation destinations now fit the screen and scroll. Turning the wheel or clicking outside a menu no longer picks an item by accident.</li>
+        <li>Timing: some hosts report a song position that never moves in step with the audio, for example with varispeed or inside a plugin wrapper. With those hosts, notes no longer go silent, and Virux no longer floods the synth with all-notes-off on every block. The first notes after a loop point or a jump in the song are no longer dropped. Fast sustain pedal presses and releases within a few milliseconds are all sent. If clearing hanging notes fails, Virux now waits longer between attempts and only checks a dead connection now and then.</li>
+        <li>Windows: notes now leave on a high-precision timer. Previously a note could leave up to 15 ms late, depending on the host. The Virux Synth MIDI device no longer cuts notes or MIDI clock with random all-notes-off bursts. Using a system MIDI device with the synth also puts less load on the note path.</li>
+        <li>Health checks: whether the synth is streaming is now judged by the audio it actually delivers. Some hosts activate the plugin without processing audio, for example on an idle track. Previously Virux then re-sent its whole setup a moment later over a project that had just loaded. If the synth stops delivering audio without reporting an error, as after some sleep cycles, the audio return is now restarted and your project sound is sent again. When the editor reconnects a power-cycled synth before the plugin does, the synth now still gets your project sound and the audio return.</li>
+        <li>Analog outputs: the delay for parts on analog outputs is now written only to those parts, and only when it changes. Previously every Play and Stop sent sixteen writes. A write the synth refuses is retried, so a part no longer stays delayed after Stop.</li>
+        <li>Patch sync: burned ROM banks that are not next to each other, such as A, C and D, are now filed under the right banks. Previously bank D's patches could appear as bank C. A sync cancelled before it really started no longer breaks Hardware Link's MIDI or a Windows TI2's notes. A damaged patch cache can no longer leak old entries into the next one. After the editor reconnects the synth, later syncs no longer stop immediately.</li>
+        <li>Synth connection: if a DAW crashes or is closed while the synth is in remote mode, the next start now gives the synth its settle time before taking it over again. Releasing notes left hanging by a crashed plugin no longer collides with the DAW reopening. The background agent no longer keeps trying to open a synth your DAW is already using.</li>
+        <li>Synth identity: a synth wrongly identified as a TI2 is now corrected by reading its identity. This can happen after a glitch on first connection, or when another Virus is plugged into the port a TI2 used. A real TI2 is still never asked. The saved identity can no longer be read half-written.</li>
+        <li>USB: when the synth stops answering certain requests, the System Info read now gives up within about three seconds instead of minutes. On Windows and Linux, a message reported as failed can no longer reach the synth late. Closing or reconnecting after a stuck transfer can no longer hang or crash the host. On macOS, panel changes and patch replies keep arriving after a short USB problem.</li>
+        <li>Linux: audio return recovery is more reliable. Virux keeps retrying to claim the synth's audio, and errors the synth reports are now noticed. Startup failures clean up fully, and the synth's input is fed silence while starting. Time spent in sleep now counts toward recovery. Playing two synths' keyboards through Keyboard Out at once no longer corrupts or drops notes.</li>
+        <li>Windows ASIO: a host that stops the stream in response to a reset request no longer crashes. The input latency is now reported correctly from the start, so recordings are no longer placed early in hosts that read it only once.</li>
+        <li>Standalone OSC: the OSC port now listens on this computer only by default, because anyone who can reach it can change parameters and play notes. To use a controller on another device, turn on Allow other devices on the network (macOS) or Accept OSC from other devices on the network (Windows), or start the Linux app with --osc-network. Settings files from earlier versions keep listening on this computer only. Parameter messages are now limited to the same safe rate as host automation, and a fast fader move sends only its latest value, so a flood can no longer freeze the app or the synth's audio. Output switches over OSC apply at most once per second. On macOS, the USB I/O configuration can be changed over OSC at most once every 30 seconds. Switching OSC off now disconnects every sender at once, and an output index sent with no outputs available no longer crashes the app.</li>
+        <li>Windows standalone: the Automatic output no longer restarts every few seconds with an audible dropout. An unplugged or reconfigured output is now noticed and the stream is rebuilt; previously audio, OSC notes and the on-screen keyboard stopped until you picked the output again. A fallback output that is playing is no longer interrupted while the chosen one is still missing.</li>
+        <li>macOS: the standalone audio monitor now rebuilds itself when the synth's sample rate or channel layout changes. Previously it played at the wrong pitch until you reconnected. A small memory leak on every audio start is fixed. If starting the synth's audio fails, the previous audio buffer size is now restored.</li>
+        <li>Licensing: entering the license key that is already installed no longer uses up an activation. Previously each paste counted as a new activation and could lock out a working machine at the limit. On Windows, the key is now stored correctly when your user name contains characters outside the local alphabet. If the key cannot be saved, Virux now says so instead of carrying on with the old key.</li>
+        <li>Windows installer: setup now checks a Virux data folder that existed before installation. If it is a link, setup stops with an explanation. If it was created by a non-administrator account, setup replaces it with a fresh folder and keeps your Patch Sync setting. Setup no longer aborts with Read driver registry failed when another program's registry entry cannot be read. Installing the USB driver from the editor no longer makes the DAW show as Not Responding, and the wait now gives up after ten minutes instead of hanging. The MIDI device driver can only be registered from the Program Files folder; anywhere else you get a message instead.</li>
+        <li>Windows: OsTIrus emulator configurations are now kept per user, in %APPDATA%\Virux\ostirus. Configurations saved by earlier versions in the shared ProgramData folder are no longer read, so select the firmware once more in OsTIrus help or move the files across. On macOS and Linux, configurations owned by another user account are ignored. The OsTIrus bridge now also connects in large sessions with more than a thousand files open.</li>
+        <li>Security: on Windows, the background sync service only uses a custom firmware location on a local drive. A firmware file larger than 64 MB is refused instead of being loaded.</li>
+        <li>Diagnostics: on Linux, the log and the USB capture now go to a private per-user folder, normally /tmp/virux-&lt;your user id&gt;. Before, they sat in the shared /tmp, where other accounts could read them. Running a diagnostic capture no longer adds file writes to the path your notes take, so it no longer disturbs the timing it measures. On macOS, the system log in a diagnostics bundle no longer contains your home folder name.</li>
+        <li>Testing: new coverage for the AUv3 part addressing, replay rules, state restore and bus formats, and the editor's focus, wheel, Compare, import and bank restore behaviour. Also covered: the Linux menu and file chooser rules, and editor keys and menus while a sync or a busy device holds the synth. Timing is tested for hosts whose position never matches the block length, loop downbeats, rapid pedal changes and the cleanup retry schedule. The sync agent is tested across 200 restarts with the synth still plugged in, and when stopped in the middle of a read. Further coverage: the crash cooldown, the wrong-identity correction, banks with gaps, OSC pacing and the network setting, the Windows output poll, license key re-entry and non-Latin profile names, the private diagnostics folder, installer folder checks, and the many-open-files bridge case. Files and network replies the plugin reads are also tested against malformed and random input.</li>
+        </ul>
+      </section>
+</main>
+</body>
+</html>
