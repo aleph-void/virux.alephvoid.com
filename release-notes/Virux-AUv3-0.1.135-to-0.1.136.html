@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg" />
+<link rel="icon" type="image/png" href="/assets/img/app-icon.png" sizes="256x256" />
+<title>Virux-AUv3 Release Notes (0.1.135 - 0.1.136)</title>
+<style>
+  :root {
+    --color-bg: #0a0a0f;
+    --color-bg-card: #16161f;
+    --color-border: #1e1e2e;
+    --color-text: #e4e4e7;
+    --color-text-secondary: #a1a1aa;
+    --color-accent-light: #8b5cf6;
+  }
+  body {
+    margin: 0;
+    padding: 2.5rem 1.5rem;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+    line-height: 1.6;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .back-link:hover {
+    color: var(--color-accent-light);
+  }
+  h1 {
+    font-size: 1.75rem;
+    margin-bottom: 0.25rem;
+  }
+  .subtitle {
+    color: var(--color-text-secondary);
+    margin-bottom: 2.5rem;
+  }
+  .release {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .release h2 {
+    font-size: 1.125rem;
+    margin: 0 0 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--color-accent-light);
+  }
+  .release .date {
+    color: var(--color-text-secondary);
+    font-weight: 400;
+    font-size: 0.85rem;
+  }
+  .release ul {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+  .release li {
+    margin-bottom: 0.4rem;
+  }
+  .release li:last-child {
+    margin-bottom: 0;
+  }
+  .index-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .index-list li {
+    margin-bottom: 0.75rem;
+  }
+  .index-list a {
+    display: block;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    color: var(--color-text);
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .index-list a:hover {
+    border-color: var(--color-accent-light);
+  }
+  .index-list .range {
+    color: var(--color-accent-light);
+  }
+  .index-list .meta {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--color-text-secondary);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+<main>
+  <a class="back-link" href="./">&larr; All release notes</a>
+  <h1>Virux-AUv3 Release Notes</h1>
+  <p class="subtitle">Versions 0.1.135 &ndash; 0.1.136</p>
+      <section class="release">
+        <h2>v0.1.136 <span class="date">2026-12-01</span></h2>
+        <ul>
+        <li>Windows: the license key field and the editor's rename fields now get Ctrl+V, Enter, Escape and Tab even in hosts that normally take those keys first. Previously a pasted key could fail to appear, and Enter did not submit it. Ctrl+Alt+V no longer pastes, because on several keyboard layouts that combination is AltGr+V and types a character.</li>
+        <li>Editor: a license key copied together with its line break now pastes correctly. On Windows such a paste used to leave the field empty. On macOS the key scrolled out of view. On Linux it could be joined to the neighbouring word. Line breaks and tabs in pasted text are now dropped at either end and become a single space between words. Invisible characters left over from copying out of a web page or e-mail are removed. The same applies to rename fields. A paste with no usable text now beeps instead of doing nothing. On Linux, Shift+Insert now pastes too. Pasting also works from programs that only offer plain Latin text.</li>
+        <li>Licensing: spaces and line breaks inside an entered key are removed before it is checked, including the no-break spaces a web page can add. A key that looks right on screen is no longer rejected because of them. Pressing Enter on an empty key field now tells you that no key was entered. A typed key or a chosen license file that is rejected is now reported in the window, in place of its explanation. Previously the same two buttons came back with no hint.</li>
+        <li>Licensing: when Gumroad's licensing service cannot be reached or sends an unexpected reply, the window now shows Gumroad Unavailable and asks you to try again later. Previously your key was treated as rejected. Both activation buttons stay available so you can retry. An error reply from the service could previously reject a valid key and erase this computer's activation. Such failures now leave the activation untouched, and a computer within its offline grace period keeps playing. A clear rejection from Gumroad still shows License Required. If the service fails while a new computer is being activated, the activation is not completed and you are asked to try again later. The new messages are available in English, German, French and Spanish. The log records why a connection failed and never contains your key.</li>
+        <li>Testing: new coverage for pasting into the license and rename fields, including line breaks, tabs, invisible characters and accented text. The license window's notices are tested for an empty entry, a rejected key or file, and a check that fails in the background. Also covered: the Gumroad Unavailable screen, a wide range of connection failures and unexpected service replies, recovery when the key is entered again after an outage, and that an existing activation is kept through a service failure.</li>
+        </ul>
+      </section>
+</main>
+</body>
+</html>
