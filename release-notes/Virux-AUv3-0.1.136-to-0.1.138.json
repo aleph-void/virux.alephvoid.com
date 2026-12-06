@@ -1,0 +1,17 @@
+{
+  "product": "Virux-AUv3",
+  "fromVersion": "0.1.136",
+  "toVersion": "0.1.138",
+  "generated": "2026-12-06",
+  "releases": [
+    {
+      "version": "0.1.138",
+      "date": "2026-12-06",
+      "changes": [
+        "Windows: the factory ROM patch list now survives an uninstall or a new version. Installing a new version used to clear the shared Virux data folder, so the synth's ROM banks were read again from scratch. On a TI with 26 ROM banks this took about an hour, and opening the plugin was held back the whole time. Now, while the plugin or editor is open and the ROM patch list is complete, Virux keeps a copy in your user profile (%APPDATA%\\Virux), which the uninstaller leaves in place. The next version puts it back on first start instead of reading the synth. A ROM list still missing patches is not copied. Your RAM patches and any ROM banks you burned yourself are still read from the synth.",
+        "Patch sync: a patch that arrives cut short or with a wrong checksum is no longer accepted. The slot counts as not yet read and is requested again on a later pass. Previously such a damaged patch could end up in the browser and the patch cache.",
+        "Testing: new coverage for the ROM patch list copy, including which files are kept, when a copy is skipped and that a reinstall restores the list without overwriting a newer one, replayed from a field report. Patch reads are also tested to reject incomplete or damaged patches."
+      ]
+    }
+  ]
+}
