@@ -1,0 +1,28 @@
+{
+  "product": "Virux-AUv3",
+  "fromVersion": "0.1.139",
+  "toVersion": "0.1.140",
+  "generated": "2026-12-08",
+  "releases": [
+    {
+      "version": "0.1.140",
+      "date": "2026-12-08",
+      "changes": [
+        "Patch sync: a patch sync that is interrupted part-way, for example when you open the plugin while the background helper is reading the synth, now keeps the patches it has already read. Previously they were discarded, and the next sync started again from the first patch. The next sync now asks only for the patches still missing. A partial read is never treated as a finished sync, so the synth is not shown as synced until the remaining patches arrive.",
+        "Patch sync: a patch you edited on the synth now always reaches the browser. Previously, if the synth's reply for that one slot got lost during a sync, Virux kept the old copy and still marked the bank as up to date. Later syncs then skipped the bank, and the old version stayed until another patch in the bank changed. Such a bank is now read again on the next sync.",
+        "Patch sync: a synth that stops answering in the middle of a sync is now recognised. After 16 unanswered requests in a row, Virux checks whether the synth still responds. If it does not, the sync ends there and the patches read so far are kept. Previously Virux kept requesting every remaining slot, which took minutes and flooded the synth with requests, and then reported success. Units that routinely skip some slots are not affected.",
+        "Patch sync: a ROM bank that is slow to answer no longer cuts the ROM list short. Virux now asks such a bank again at its normal pace before deciding that the ROM ends there. Previously a single slow moment could end the ROM read early. The shortened list was then saved as the complete ROM and never read again.",
+        "Patch sync: when a sync cannot start because the connection on this computer is still busy, Virux now retries it up to three times. Nothing has been sent to the synth at that point. Previously this was reported as a failed sync, and you were asked to power-cycle a synth that was working fine.",
+        "Patch sync: the short pause Virux keeps after the synth's previous session ended is now saved more reliably. It can no longer be lost if the disk is full or another part of Virux reads it while it is being saved.",
+        "Linux, Windows: the background helper now stops after three failed attempts in a row to reach the synth or start a sync. It then shows \"Could not reach the synth over USB — reconnect or power-cycle it\". Previously it retried every 30 seconds for as long as you were signed in. Syncing resumes when the synth is reconnected or switched off and on.",
+        "Android: a new Editor scale setting in the settings drawer offers Fill screen and Fit editor. Fill screen is the default and lets the editor and workspace use the whole display. Drag with two fingers to pan to the parts that do not fit. Pop-up menus now open next to the control you touched at either scale.",
+        "Android: notes from a connected MIDI keyboard or app are delivered more reliably. A note scheduled for later is played on time and no longer holds back notes played live in the meantime. Messages still arriving from a previous connection are ignored after you reconnect. A stray system message can no longer garble the note that follows it.",
+        "Android: on-screen piano notes now always stop. A note-off can no longer overtake its note-on when the USB connection is busy. Releasing a key now stops the note on every part that played it, even if the routing changed while the key was held. A key interrupted by another gesture is released too. Held notes are cleared when you disconnect.",
+        "Android: one USB message that could not be sent no longer holds up the ones queued behind it, so later messages, including note-offs, still reach the synth. MIDI from the synth resumes after a brief USB hiccup, and unplugging the synth is noticed straight away.",
+        "Android: audio monitoring is more robust. Pressing start again while monitoring is running no longer restarts it. An audio playback error now stops monitoring and shows the error. The raw USB probe now asks you to stop monitoring first instead of interrupting it.",
+        "Android: WAV recording no longer loses the last moments of audio when you stop it, and finishing the files no longer cuts off their end. If the files cannot be finished properly you now see \"Could not finalize WAV files\" instead of a success message. Recording no longer starts if audio monitoring could not be started, and it uses less CPU while waiting for audio.",
+        "Testing: new coverage for continuing an interrupted patch sync and reading only the missing patches, and for an edited patch whose reply was lost being read again. Also covered: a synth that stops answering mid-sync versus one that routinely skips some slots, a slow ROM bank not ending the ROM read early, and bounded retries when a sync cannot start or the synth cannot be reached. On Android: the Fill screen and Fit editor scales with two-finger panning, scheduled MIDI notes, note-offs getting through after a send failure, and keeping the last second of a recording."
+      ]
+    }
+  ]
+}
