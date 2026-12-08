@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg" />
+<link rel="icon" type="image/png" href="/assets/img/app-icon.png" sizes="256x256" />
+<title>Virux-AUv3 Release Notes (0.1.139 - 0.1.140)</title>
+<style>
+  :root {
+    --color-bg: #0a0a0f;
+    --color-bg-card: #16161f;
+    --color-border: #1e1e2e;
+    --color-text: #e4e4e7;
+    --color-text-secondary: #a1a1aa;
+    --color-accent-light: #8b5cf6;
+  }
+  body {
+    margin: 0;
+    padding: 2.5rem 1.5rem;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+    line-height: 1.6;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .back-link:hover {
+    color: var(--color-accent-light);
+  }
+  h1 {
+    font-size: 1.75rem;
+    margin-bottom: 0.25rem;
+  }
+  .subtitle {
+    color: var(--color-text-secondary);
+    margin-bottom: 2.5rem;
+  }
+  .release {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .release h2 {
+    font-size: 1.125rem;
+    margin: 0 0 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--color-accent-light);
+  }
+  .release .date {
+    color: var(--color-text-secondary);
+    font-weight: 400;
+    font-size: 0.85rem;
+  }
+  .release ul {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+  .release li {
+    margin-bottom: 0.4rem;
+  }
+  .release li:last-child {
+    margin-bottom: 0;
+  }
+  .index-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .index-list li {
+    margin-bottom: 0.75rem;
+  }
+  .index-list a {
+    display: block;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    color: var(--color-text);
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .index-list a:hover {
+    border-color: var(--color-accent-light);
+  }
+  .index-list .range {
+    color: var(--color-accent-light);
+  }
+  .index-list .meta {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--color-text-secondary);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+<main>
+  <a class="back-link" href="./">&larr; All release notes</a>
+  <h1>Virux-AUv3 Release Notes</h1>
+  <p class="subtitle">Versions 0.1.139 &ndash; 0.1.140</p>
+      <section class="release">
+        <h2>v0.1.140 <span class="date">2026-12-08</span></h2>
+        <ul>
+        <li>Patch sync: a patch sync that is interrupted part-way, for example when you open the plugin while the background helper is reading the synth, now keeps the patches it has already read. Previously they were discarded, and the next sync started again from the first patch. The next sync now asks only for the patches still missing. A partial read is never treated as a finished sync, so the synth is not shown as synced until the remaining patches arrive.</li>
+        <li>Patch sync: a patch you edited on the synth now always reaches the browser. Previously, if the synth's reply for that one slot got lost during a sync, Virux kept the old copy and still marked the bank as up to date. Later syncs then skipped the bank, and the old version stayed until another patch in the bank changed. Such a bank is now read again on the next sync.</li>
+        <li>Patch sync: a synth that stops answering in the middle of a sync is now recognised. After 16 unanswered requests in a row, Virux checks whether the synth still responds. If it does not, the sync ends there and the patches read so far are kept. Previously Virux kept requesting every remaining slot, which took minutes and flooded the synth with requests, and then reported success. Units that routinely skip some slots are not affected.</li>
+        <li>Patch sync: a ROM bank that is slow to answer no longer cuts the ROM list short. Virux now asks such a bank again at its normal pace before deciding that the ROM ends there. Previously a single slow moment could end the ROM read early. The shortened list was then saved as the complete ROM and never read again.</li>
+        <li>Patch sync: when a sync cannot start because the connection on this computer is still busy, Virux now retries it up to three times. Nothing has been sent to the synth at that point. Previously this was reported as a failed sync, and you were asked to power-cycle a synth that was working fine.</li>
+        <li>Patch sync: the short pause Virux keeps after the synth's previous session ended is now saved more reliably. It can no longer be lost if the disk is full or another part of Virux reads it while it is being saved.</li>
+        <li>Linux, Windows: the background helper now stops after three failed attempts in a row to reach the synth or start a sync. It then shows &quot;Could not reach the synth over USB — reconnect or power-cycle it&quot;. Previously it retried every 30 seconds for as long as you were signed in. Syncing resumes when the synth is reconnected or switched off and on.</li>
+        <li>Android: a new Editor scale setting in the settings drawer offers Fill screen and Fit editor. Fill screen is the default and lets the editor and workspace use the whole display. Drag with two fingers to pan to the parts that do not fit. Pop-up menus now open next to the control you touched at either scale.</li>
+        <li>Android: notes from a connected MIDI keyboard or app are delivered more reliably. A note scheduled for later is played on time and no longer holds back notes played live in the meantime. Messages still arriving from a previous connection are ignored after you reconnect. A stray system message can no longer garble the note that follows it.</li>
+        <li>Android: on-screen piano notes now always stop. A note-off can no longer overtake its note-on when the USB connection is busy. Releasing a key now stops the note on every part that played it, even if the routing changed while the key was held. A key interrupted by another gesture is released too. Held notes are cleared when you disconnect.</li>
+        <li>Android: one USB message that could not be sent no longer holds up the ones queued behind it, so later messages, including note-offs, still reach the synth. MIDI from the synth resumes after a brief USB hiccup, and unplugging the synth is noticed straight away.</li>
+        <li>Android: audio monitoring is more robust. Pressing start again while monitoring is running no longer restarts it. An audio playback error now stops monitoring and shows the error. The raw USB probe now asks you to stop monitoring first instead of interrupting it.</li>
+        <li>Android: WAV recording no longer loses the last moments of audio when you stop it, and finishing the files no longer cuts off their end. If the files cannot be finished properly you now see &quot;Could not finalize WAV files&quot; instead of a success message. Recording no longer starts if audio monitoring could not be started, and it uses less CPU while waiting for audio.</li>
+        <li>Testing: new coverage for continuing an interrupted patch sync and reading only the missing patches, and for an edited patch whose reply was lost being read again. Also covered: a synth that stops answering mid-sync versus one that routinely skips some slots, a slow ROM bank not ending the ROM read early, and bounded retries when a sync cannot start or the synth cannot be reached. On Android: the Fill screen and Fit editor scales with two-finger panning, scheduled MIDI notes, note-offs getting through after a send failure, and keeping the last second of a recording.</li>
+        </ul>
+      </section>
+</main>
+</body>
+</html>
