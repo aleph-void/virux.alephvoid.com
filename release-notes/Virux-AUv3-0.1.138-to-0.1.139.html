@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg" />
+<link rel="icon" type="image/png" href="/assets/img/app-icon.png" sizes="256x256" />
+<title>Virux-AUv3 Release Notes (0.1.138 - 0.1.139)</title>
+<style>
+  :root {
+    --color-bg: #0a0a0f;
+    --color-bg-card: #16161f;
+    --color-border: #1e1e2e;
+    --color-text: #e4e4e7;
+    --color-text-secondary: #a1a1aa;
+    --color-accent-light: #8b5cf6;
+  }
+  body {
+    margin: 0;
+    padding: 2.5rem 1.5rem;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+    line-height: 1.6;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .back-link:hover {
+    color: var(--color-accent-light);
+  }
+  h1 {
+    font-size: 1.75rem;
+    margin-bottom: 0.25rem;
+  }
+  .subtitle {
+    color: var(--color-text-secondary);
+    margin-bottom: 2.5rem;
+  }
+  .release {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .release h2 {
+    font-size: 1.125rem;
+    margin: 0 0 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--color-accent-light);
+  }
+  .release .date {
+    color: var(--color-text-secondary);
+    font-weight: 400;
+    font-size: 0.85rem;
+  }
+  .release ul {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+  .release li {
+    margin-bottom: 0.4rem;
+  }
+  .release li:last-child {
+    margin-bottom: 0;
+  }
+  .index-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .index-list li {
+    margin-bottom: 0.75rem;
+  }
+  .index-list a {
+    display: block;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    color: var(--color-text);
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .index-list a:hover {
+    border-color: var(--color-accent-light);
+  }
+  .index-list .range {
+    color: var(--color-accent-light);
+  }
+  .index-list .meta {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--color-text-secondary);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+<main>
+  <a class="back-link" href="./">&larr; All release notes</a>
+  <h1>Virux-AUv3 Release Notes</h1>
+  <p class="subtitle">Versions 0.1.138 &ndash; 0.1.139</p>
+      <section class="release">
+        <h2>v0.1.139 <span class="date">2026-12-07</span></h2>
+        <ul>
+        <li>MIDI ports: the synth's two MIDI ports can now stay available after you close the editor. Turn on &quot;MIDI ports from sign-in&quot; in the Expose Synth menu and an installed background helper keeps the ports open. It opens the selected synth on the first outgoing message, steps aside when a standalone, plug-in or ASIO session takes over, and releases USB after about 30 seconds without MIDI. Releasing USB also suspends this playback. Available on macOS, Windows and Linux.</li>
+        <li>Windows: with sign-in ports on, you can choose &quot;Windows MIDI Services endpoints&quot; to expose the ports through the native Windows MIDI Services, on a system that has the Microsoft MIDI Services runtime and service installed. The supplied WinMM driver remains the other option, and the Windows helper starts at your next sign-in after installation.</li>
+        <li>Editor: a new &quot;Panel as MIDI controller&quot; option turns supported front-panel controls on the synth into learnable MIDI CCs on channels 14 to 16, so you can record or map knob and button moves in your host. The assignments are listed in a new Panel MIDI controller chart, opened from Help.</li>
+        <li>Linux: a new &quot;Play DIN input when Virux is idle&quot; option lets a keyboard connected to the synth's DIN MIDI IN play the synth while Virux is not using it. In that mode the Virus leaves the Linux sound-card list so the DIN input can reach the synth.</li>
+        <li>AUv3: mapped automation parameters now show the same value names as the editor in hosts such as Logic, and accept those names when you type them. The plug-in now reports high-resolution automation while keeping each parameter's existing range.</li>
+        <li>Editor: Help can now check for new Virux versions. Enable &quot;Check for Virux updates&quot; for stable releases, and optionally &quot;Include test builds&quot; for release candidates. When a newer version is available, a brief on-screen notice appears and Help offers its release notes and the download in your Gumroad library. Update checks are off by default.</li>
+        <li>MIDI ports: a message that would overwrite the synth's edit buffers is no longer sent over the MIDI ports, so a stray controller or automation message can no longer disturb the recalled patches.</li>
+        <li>Testing: new coverage for the sign-in MIDI ports handing the synth between the background helper and a foreground session, including releasing held notes before giving up USB; the panel-to-CC chart being a one-to-one map on each channel; blocking edit-buffer-corrupting messages on the MIDI ports; update version comparison for stable and test builds; and the AUv3 automation value names.</li>
+        </ul>
+      </section>
+</main>
+</body>
+</html>
