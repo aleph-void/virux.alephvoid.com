@@ -1,0 +1,18 @@
+{
+  "product": "Virux-AUv3",
+  "fromVersion": "0.1.140",
+  "toVersion": "0.1.141",
+  "generated": "2026-12-18",
+  "releases": [
+    {
+      "version": "0.1.141",
+      "date": "2026-12-14",
+      "changes": [
+        "Android: in Fill screen mode you can now pan the editor with one finger by dragging the background. Knobs, sliders, the patch browser, the envelope and the arpeggiator editor keep their own drag, and two fingers still pan when you start over a control. Small finger movements on the background still count as a tap. Lifting one finger during a two-finger pan no longer taps the control underneath. The hint in the settings drawer now reads \"Drag the background to pan. Use two fingers over controls.\"",
+        "Android: the Workspace and Classic editor tabs now hide after about four seconds, or longer if your accessibility settings ask for more time, so the editor gets more of the screen. Picking a workflow hides them at once. To switch, open the settings drawer and tap the new \"Choose workflow\" button. The tabs stay visible while Diagnostics is open. The settings drawer handle is now announced as \"Settings drawer\" by screen readers.",
+        "Android: when Virux stops sending the on-screen keyboard to another MIDI app or device, the sustain release and All Notes Off messages now reach it before the connection closes. Previously they could be dropped, which could leave notes hanging on that destination.",
+        "Testing: new coverage for one-finger panning on the background, controls keeping their drag, two-finger panning from a control without triggering a tap, and note releases reaching a MIDI destination before its port is closed."
+      ]
+    }
+  ]
+}
