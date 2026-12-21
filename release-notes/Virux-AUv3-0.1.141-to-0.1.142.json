@@ -1,0 +1,20 @@
+{
+  "product": "Virux-AUv3",
+  "fromVersion": "0.1.141",
+  "toVersion": "0.1.142",
+  "generated": "2026-12-21",
+  "releases": [
+    {
+      "version": "0.1.142",
+      "date": "2026-12-21",
+      "changes": [
+        "Android: tapping Release USB or Disconnect now hands the synth back for standalone playing. Virux turns the keyboard, front panel, volume knob and program changes back to local control and moves parts that were routed to USB onto Out 1 L+R, so the synth stays audible without a computer. Parts you assigned to analog outputs keep their setting, and your saved USB routing is used again the next time you connect. Previously this only happened with Hardware Link on. Wait until the app shows the synth as disconnected before unplugging the cable. If the synth is ever silent afterwards, check Local On, leave MIDI REMOTE mode and check the part's Output Select.",
+        "Android: unplugging the synth during a patch sync no longer leaves it with a dead keyboard or silent outputs. The sync now keeps the local keyboard and multi program changes enabled from the start, and sends parts to the physical outputs while audio monitoring is paused for the read. Your USB audio routing comes back as soon as monitoring resumes.",
+        "Android: cancelling a patch sync part-way now still returns the synth to its normal playing state, and the connection stays usable afterwards. If the synth could not be returned to its normal state, the sync is now reported as failed instead of cancelled.",
+        "Android: the Multi or Sequencer master mode you choose in the editor is now applied correctly when Virux connects, after a patch sync, when Hardware Link is switched off and when you disconnect. Previously the synth could be set to a different mode than the one selected.",
+        "Android: Virux no longer sends MIDI or settings to the synth over a connection that did not open properly, and it stops at once if the synth is unplugged while it is being released. If turning Hardware Link off fails, the link is now fully switched off instead of being left half-engaged.",
+        "Testing: new coverage for returning the synth to local control and analog outputs on disconnect on every model, with and without Hardware Link, while keeping your saved routing. Also covered: the synth staying playable if unplugged during a patch read, cancelling a sync, stopping cleanly when unplugged during release, and sending nothing when the connection never opened."
+      ]
+    }
+  ]
+}
